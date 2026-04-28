@@ -5,6 +5,7 @@ plugins {
 
 android {
     namespace = "com.freddy1750.simplifymanga"
+    ndkVersion = "23.1.7779620"
     compileSdk {
         version = release(36) {
             minorApiLevel = 1
@@ -19,6 +20,21 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        ndk {
+            abiFilters += "arm64-v8a"
+        }
+
+        externalNativeBuild {
+            cmake {
+                cppFlags += listOf("-std=c++14", "-frtti", "-fexceptions", "-Wno-format")
+                arguments += listOf(
+                    "-DANDROID_PLATFORM=android-24",
+                    "-DANDROID_STL=c++_shared",
+                    "-DANDROID_ARM_NEON=TRUE"
+                )
+            }
+        }
     }
 
     buildTypes {
@@ -36,6 +52,13 @@ android {
     }
     buildFeatures {
         compose = true
+    }
+
+    externalNativeBuild {
+        cmake {
+            path = file("src/main/cpp/CMakeLists.txt")
+            version = "3.22.1"
+        }
     }
 }
 
